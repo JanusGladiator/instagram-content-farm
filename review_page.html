@@ -452,7 +452,7 @@
       queue = await response.json();
       statusLine.textContent = `Loaded ${queue.length} queued items from GitHub. Decisions made here only apply once exported and committed back to content/queue.json.`;
       statusLine.classList.remove("error");
-      downloads = (await window.claude?.use?.("downloads")) ?? null;
+      downloads = window.claude?.downloads ?? null;
       exportBtn.disabled = !downloads;
       render();
     } catch (err) {
